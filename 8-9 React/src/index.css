@@ -1,0 +1,39 @@
+/* p {
+    color: red;
+} */
+
+@import "tailwindcss";
+
+
+/* .container{
+    border: 1px solid gray;
+    padding: 100px;
+}
+
+.flex{
+    display: flex;
+    
+}
+
+.p-25{
+    padding: 100px;
+}
+
+
+
+.flex-col{
+    flex-direction: column;
+}
+.justify-center {
+    justify-content: center;
+
+}
+.items-center{
+    align-items: center;
+
+}
+
+.h-screen{
+    height: 50vh;
+
+} */

@@ -1,0 +1,60 @@
+
+import { BrowserRouter, Route, Routes } from "react-router";
+import { Products } from "./components/Products";
+import Todolist2 from "./components/todolist/Todolist2";
+import Athena from "./Athena";
+import Navbar from "./components/common/Navbar";
+import Footer from "./components/common/Footer";
+import Todolist from "./components/todolist/Todolist"
+import { Course } from "./components/Course";
+
+function App() {
+  return (
+    <>
+
+        <Navbar/>
+   
+    <Routes>
+
+    <Route path="todo" element= {<Todolist2/>} />
+    <Route path="todo/todo2" element= {<Todolist/>} />
+    <Route path="/" element = {<Athena/>}/>
+    <Route path="products" element = {<Products/>} />
+    <Route path="course/:name" element = {<Course/>}/>
+    <Route path="*" element = {<h1>Page not found</h1>} />
+ 
+    
+
+    </Routes>
+
+
+
+   <Footer/>
+
+
+
+
+
+  
+{/* <div className="flex  h-screen justify-center items-center flex-col">
+
+    <h1 className="text-red">Hello world</h1>
+    <p className="">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Sequi numquam distinctio beatae eaque maxime reiciendis, culpa eius, aperiam repudiandae, animi quod! Recusandae esse a, cupiditate repellendus incidunt dolores fuga sed.</p>
+
+    <button className="p-5">button</button>
+    <h3>Hello world again </h3>
+  <App2/> 
+</div> */}
+{/* <Athena/> */}
+
+
+
+  {/* //component */}
+  
+
+
+    </>
+  )
+}
+
+export default App;
