@@ -30,10 +30,6 @@ const [user,setUser] = useState( {
     return (
         <>
         
-  
-    
-
-  
 
   <div className="px-10 flex gap-2">
       <button onClick={()=>setCount(count-1)} className="border border-gray-400 px-4">-</button>

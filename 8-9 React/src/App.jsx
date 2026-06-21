@@ -12,15 +12,15 @@ function App() {
   return (
     <>
 
-        <Navbar/>
-   
+   <Navbar/>
     <Routes>
+        
 
     <Route path="todo" element= {<Todolist2/>} />
     <Route path="todo/todo2" element= {<Todolist/>} />
     <Route path="/" element = {<Athena/>}/>
     <Route path="products" element = {<Products/>} />
-    <Route path="course/:name" element = {<Course/>}/>
+    <Route path="products/:id" element = {<Course/>}/>
     <Route path="*" element = {<h1>Page not found</h1>} />
  
     
