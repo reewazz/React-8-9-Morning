@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import templeimg from "./assets/temple.png"
 import Footer from "./components/common/Footer"
 import Navbar from "./components/common/Navbar"
@@ -12,6 +12,17 @@ const [color,setColor] = useState("gray")
 const [count,setCount] = useState(0)
 
 const [show,setShow] = useState(false)
+
+const [fruit,setFruit] = useState("")
+const [todolist,setTodolist] = useState([])
+
+useEffect(()=>{
+   const abc =  JSON.parse(localStorage.getItem("fruitList"))
+ const todoarray = JSON.parse(localStorage.getItem("todolist"))
+   setFruit (abc)
+   setTodolist(todoarray || [])
+
+},[])
 
 const [user,setUser] = useState( {
     name: "riwaj",
@@ -34,7 +45,7 @@ const [user,setUser] = useState( {
   <div className="px-10 flex gap-2">
       <button onClick={()=>setCount(count-1)} className="border border-gray-400 px-4">-</button>
 
-    <h1>{count}</h1>
+    <h1>{fruit.price}</h1>
 
     <button onClick={increase} className="border border-gray-400 px-4">+</button>
   </div>
@@ -77,6 +88,13 @@ const [user,setUser] = useState( {
             <img src={templeimg} alt="temple image"/>
         </div>
         </div>
+
+           { todolist?.map((item,index)=> (
+            <li key={index}>{item}</li>
+        ))
+
+}
+  
 
 
         <Footer/>

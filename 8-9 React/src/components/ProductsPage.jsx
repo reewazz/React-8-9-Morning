@@ -1,11 +1,21 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 // import shoes from "../assets/shoes.jpg";
 import { Card } from "./Card";
 import { ProductsData } from "./Products";
 
 export const Products = () => {
-  const [products, setProducts] = useState(ProductsData);
+  const [products, setProducts] = useState([]);
 
+  const fetchProducts = async()=> {
+    const response = await fetch("https://dummyjson.com/products")
+    let finalresponse = await response.json()
+    setProducts(finalresponse.products)
+  }
+
+
+  useEffect(()=>{
+fetchProducts()
+  },[])
 
   const deleteProduct = (idToDelete) => {
     const updated = products.filter((item, index) => item.id !== idToDelete);
@@ -66,10 +76,12 @@ export const Products = () => {
    })
     setEditId(null);
     setShowModal(false);
+
     // console.log(newProduct.id);
   };
 
-  const editProduct = (product) => {
+  const editProduct = (product,e) => {
+    e.preventDefault()
     setEditId(product.id);
     setTitleValue(product.title);
     setPriceValue(product.price);
@@ -78,6 +90,7 @@ export const Products = () => {
     setRatingValue(product.rating);
     setDescValue(product.desc);
     setShowModal(true);
+    
   };
 
   const newProducts =
@@ -96,6 +109,7 @@ export const Products = () => {
     setDescValue("");
   };
 
+  
    const [formData,setFormData] = useState(
      {
         id: "",
@@ -117,9 +131,20 @@ export const Products = () => {
 
  }
 
+
+
+//  const [count ,setCount]= useState(0)
+
+//  useEffect(()=>{
+//   alert("hello from useeffect")
+//  },[count])
+
+ 
+
   return (
     <div className="bg-[#F5F5F5] min-h-screen">
-      <h1 className="text-center font-bold text-4xl ">Products Listing</h1>
+      <h1 className="text-center font-bold text-4xl ">Products Listing </h1>
+
       <div className="flex gap-2 justify-center py-4">
         {prodCat.map((item, index) => (
           <button

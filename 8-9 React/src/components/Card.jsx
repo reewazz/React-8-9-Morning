@@ -8,7 +8,7 @@ export const Card = ({ product, deleteProduct, editProduct }) => {
       <div className="h-80 w-100 ">
         <img
           className="h-full w-full object-cover"
-          src={product.image}
+          src={product.images[0]} 
           alt=""
         />
       </div>
@@ -28,7 +28,7 @@ export const Card = ({ product, deleteProduct, editProduct }) => {
           </h3>
         </div>
         <button
-          onClick={() => editProduct(product)}
+          onClick={(e) => editProduct(product,e)}
           className="bg-green-500 text-white font-semibold px-3 py-2 rounded-lg"
         >
           Edit

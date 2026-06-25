@@ -1,12 +1,14 @@
 
 import { BrowserRouter, Route, Routes } from "react-router";
-import { Products } from "./components/Products";
+
 import Todolist2 from "./components/todolist/Todolist2";
 import Athena from "./Athena";
 import Navbar from "./components/common/Navbar";
 import Footer from "./components/common/Footer";
 import Todolist from "./components/todolist/Todolist"
 import { Course } from "./components/Course";
+import { Products } from "./components/ProductsPage";
+import { NewsList } from "./components/news/NewsList";
 
 function App() {
   return (
@@ -21,6 +23,7 @@ function App() {
     <Route path="/" element = {<Athena/>}/>
     <Route path="products" element = {<Products/>} />
     <Route path="products/:id" element = {<Course/>}/>
+    <Route path="news" element = {<NewsList/>}/>
     <Route path="*" element = {<h1>Page not found</h1>} />
  
     
