@@ -9,6 +9,7 @@ import Todolist from "./components/todolist/Todolist"
 import { Course } from "./components/Course";
 import { Products } from "./components/ProductsPage";
 import { NewsList } from "./components/news/NewsList";
+import MantineUi from "./components/MantineUi";
 
 function App() {
   return (
@@ -19,6 +20,7 @@ function App() {
         
 
     <Route path="todo" element= {<Todolist2/>} />
+    <Route path="mantine" element= {<MantineUi/>} />
     <Route path="todo/todo2" element= {<Todolist/>} />
     <Route path="/" element = {<Athena/>}/>
     <Route path="products" element = {<Products/>} />
