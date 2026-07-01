@@ -4,8 +4,8 @@ import shoes from "../assets/shoes.jpg";
 export const Card = ({ product, deleteProduct, editProduct }) => {
   return (
     // <Link to={`${product.title}?category=${product.category}&rating=${product.rating}&price=${product.price}`} className="card relative hover:scale-105 transition-all ease-in-out duration-300 w-100 flex flex-col gap-2 bg-white border-2 border-[#E6E6E6] shadow-xl ">
-    <Link to={`${product.id}`} className="card relative hover:scale-105 transition-all ease-in-out duration-300 w-100 flex flex-col gap-2 bg-white border-2 border-[#E6E6E6] shadow-xl ">
-      <div className="h-80 w-100 ">
+    <Link to={`${product.id}`} className="card relative hover:scale-105 transition-all ease-in-out duration-300  flex flex-col gap-2 bg-white border-2 border-[#E6E6E6] shadow-xl ">
+      <div className="h-80 ">
         <img
           className="h-full w-full object-cover"
           src={product.images[0]} 

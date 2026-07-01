@@ -142,17 +142,19 @@ fetchProducts()
  
 
   return (
-    <div className="bg-[#F5F5F5] min-h-screen">
-      <h1 className="text-center font-bold text-4xl ">Products Listing </h1>
+    <div className="bg-[#F5F5F5]  min-h-screen">
+      <h1 className="text-center font-bold text-lg md:text-xl lg:text-4xl ">Products Listing </h1>
 
-      <div className="flex gap-2 justify-center py-4">
+      <div className="flex gap-2 justify-center py-4 overflow-x-scroll lg:overflow-hidden">
         {prodCat.map((item, index) => (
           <button
             key={index}
             onClick={() => setCategory(item)}
             className={`border border-slate-400  py-2 px-6 rounded-lg ${category === item ? "bg-red-500 text-white font-bold" : ""}`}
           >
-            {item.toUpperCase()}
+           <span className="text-xs md:text-xl ">
+             {item.toUpperCase()}
+           </span>
           </button>
         ))}
 
@@ -166,7 +168,7 @@ fetchProducts()
         </button>
       </div>
 
-      <div className="cards py-8 px-20 grid gap-4 grid-cols-3">
+      <div className="cards py-8 px-6 md:px-10 lg:px-20 grid gap-4  grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
         {/* <Card product={product} /> */}
         {/* <Card product={product} /> */}
         {/* <Card product={product} /> */}

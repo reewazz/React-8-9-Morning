@@ -2,7 +2,12 @@ import { Link, NavLink } from "react-router"
 
 function Navbar () {
     return (
-         <nav class="flex justify-between items-center py-6 px-20">
+        <div>
+            <div className="flex md:hidden justify-end p-6">
+Menu
+            </div>
+       
+         <nav class="hidden  md:flex justify-between items-center py-6 px-20">
         <h1 class="text-[#F24E1A] font-bold text-2xl">Athena</h1>
         <div class="flex gap-12">
             <NavLink to="/">Home</NavLink>
@@ -16,6 +21,8 @@ function Navbar () {
         </div>
 
     </nav>
+    
+</div>
     )
 }
 
