@@ -14,7 +14,7 @@ Menu
           
            <NavLink to = {"products"}>Products</NavLink>
 
-           <Link to={"todo"}>Todo</Link>
+           <Link to={"blog"}>Blog</Link>
            <Link to={"todo/todo2"} >Todo2 </Link>
            <Link to={"course/details"} >Course </Link>
            <Link to={"news"} >News </Link>

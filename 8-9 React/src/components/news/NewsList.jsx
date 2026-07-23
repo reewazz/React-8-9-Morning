@@ -43,7 +43,7 @@ export const NewsList = () => {
     
 <>
 <h1 className="font-semibold">Search Any News</h1>
-    <input ref={inputRef} className="border-gray-400 border-2 " type="text"  value={query} onChange={(e)=>setQuery(e.target.value)}/>
+    <input className="border-gray-400 border-2 " type="text"  value={query} onChange={(e)=>setQuery(e.target.value)}/>
       <button onClick={fetchNews} className="ml-2 bg-blue-400 py-2 px-4  rounded-sm text-white font-semibold">Search</button>
       <div className="grid grid-cols-3 gap-6">
       {newsList?.articles?.map((item,index)=> (
