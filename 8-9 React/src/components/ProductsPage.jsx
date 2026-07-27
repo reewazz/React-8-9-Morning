@@ -1,10 +1,13 @@
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 // import shoes from "../assets/shoes.jpg";
 import { Card } from "./Card";
 import { ProductsData } from "./Products";
+import CounterContext from "../context/CounterContext";
 
 export const Products = () => {
   const [products, setProducts] = useState([]);
+    const {count,setCount} = useContext(CounterContext)
+
 
   const fetchProducts = async()=> {
     const response = await fetch("http://localhost:8000/products")
@@ -175,6 +178,7 @@ fetchProducts()
 
         {newProducts.map((item, index) => (
           <Card
+          count ={count}
             key={item.id}
             product={item}
             deleteProduct={deleteProduct}

@@ -6,6 +6,7 @@ import '@mantine/core/styles.css';
 import '@mantine/carousel/styles.css';
 import './index.css'
 import { MantineProvider } from '@mantine/core';
+import { CounterProvider } from './context/CounterContext.jsx';
 
 
 
@@ -14,7 +15,9 @@ createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
     <MantineProvider>
+      <CounterProvider>
        <App />
+       </CounterProvider>
        </MantineProvider>
     </BrowserRouter>
 

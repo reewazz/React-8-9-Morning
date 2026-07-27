@@ -12,21 +12,27 @@ import { NewsList } from "./components/news/NewsList";
 import MantineUi from "./components/MantineUi";
 import Blogs from "./components/Blogs/Blogs";
 import Login from "./components/Login";
+import { useState } from "react";
 
 function App() {
+
+
   return (
     <>
+ <div className="flex justify-center">
+   
 
-   <Navbar/>
+ </div>
+   <Navbar  />
     <Routes>
         
 
     <Route path="blog" element= {<Blogs/>} />
-    <Route path="login" element= {<Login/>} />
+    <Route path="login" element= {<Login />} />
     <Route path="mantine" element= {<MantineUi/>} />
     <Route path="todo/todo2" element= {<Todolist/>} />
     <Route path="/" element = {<Athena/>}/>
-    <Route path="products" element = {<Products/>} />
+    <Route path="products" element = {<Products />} />
     <Route path="products/:id" element = {<Course/>}/>
     <Route path="news" element = {<NewsList/>}/>
     <Route path="*" element = {<h1>Page not found</h1>} />
