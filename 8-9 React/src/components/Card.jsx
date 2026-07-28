@@ -1,7 +1,11 @@
 import { Link } from "react-router";
 import shoes from "../assets/shoes.jpg";
+import { useContext } from "react";
+import AuthContext from "../context/AuthContext";
 
 export const Card = ({ product, deleteProduct, editProduct ,count}) => {
+
+  const {name} = useContext(AuthContext)
   return (
     // <Link to={`${product.title}?category=${product.category}&rating=${product.rating}&price=${product.price}`} className="card relative hover:scale-105 transition-all ease-in-out duration-300 w-100 flex flex-col gap-2 bg-white border-2 border-[#E6E6E6] shadow-xl ">
     <Link to={`${product.id}`} className="card relative hover:scale-105 transition-all ease-in-out duration-300  flex flex-col gap-2 bg-white border-2 border-[#E6E6E6] shadow-xl ">
@@ -12,7 +16,7 @@ export const Card = ({ product, deleteProduct, editProduct ,count}) => {
           alt=""
         />
       </div> */}
-     <h1> count  : {count} </h1>
+     <h1> name from context  : {name} </h1>
       {product.category && (
         <div className="absolute bg-amber-400 text-white rounded-2xl px-4 py-2 top-2 left-2 text-lg font-bold ">
           {product.category}

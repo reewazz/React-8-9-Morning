@@ -12,15 +12,20 @@ import { NewsList } from "./components/news/NewsList";
 import MantineUi from "./components/MantineUi";
 import Blogs from "./components/Blogs/Blogs";
 import Login from "./components/Login";
-import { useState } from "react";
+import { useContext, useState } from "react";
+import AuthContext from "./context/AuthContext";
 
 function App() {
 
+
+  const {name} = useContext(AuthContext)
 
   return (
     <>
  <div className="flex justify-center">
    
+
+   <h1> {name}</h1>
 
  </div>
    <Navbar  />

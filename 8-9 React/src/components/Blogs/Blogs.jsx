@@ -3,6 +3,7 @@ import axios from "axios"
 import BlogCard from './BlogCard'
 import { useDisclosure } from '@mantine/hooks';
 import { Modal, Button, TextInput, Textarea, NumberInput } from '@mantine/core';
+import { GetRequest } from '../../services/http';
 
 
 
@@ -22,11 +23,9 @@ const Blogs = () => {
 
 
     const getBlogsFromBackend = async()=> {
-        const response = await axios.get('http://localhost:8000/blog/getAllBlogs', {
-          headers : {
-            Authorization : `Bearer ${token}`
-          }
-        })
+        const response = await GetRequest('blog/getAllBlogs')
+
+        console.log(response,"here")
      setBlogs(response.data)
     }
 
@@ -79,7 +78,7 @@ const Blogs = () => {
 
       <div className='grid grid-cols-3 gap-8 px-20'>
         {
-          blogs.map((item,index)=> (
+          blogs?.map((item,index)=> (
             <BlogCard key={index} blog={item}/>
           ))
         }

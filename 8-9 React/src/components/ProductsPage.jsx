@@ -3,6 +3,7 @@ import { useContext, useEffect, useState } from "react";
 import { Card } from "./Card";
 import { ProductsData } from "./Products";
 import CounterContext from "../context/CounterContext";
+import { GetRequest } from "../services/http";
 
 export const Products = () => {
   const [products, setProducts] = useState([]);
@@ -10,9 +11,9 @@ export const Products = () => {
 
 
   const fetchProducts = async()=> {
-    const response = await fetch("http://localhost:8000/products")
-    let finalresponse = await response.json()
-    setProducts(finalresponse)
+    const response = await  GetRequest("products")
+    
+    setProducts(response.data)
   }
 
 

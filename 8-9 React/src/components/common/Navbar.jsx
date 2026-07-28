@@ -1,9 +1,10 @@
 import { useContext } from "react"
 import { Link, NavLink } from "react-router"
 import CounterContext from "../../context/CounterContext"
+import AuthContext from "../../context/AuthContext"
 
 function Navbar () {
-    const email = localStorage.getItem('email')
+    const {email} = useContext(AuthContext) 
 
     const {count,setCount} = useContext(CounterContext)
     return (

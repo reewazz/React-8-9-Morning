@@ -7,6 +7,7 @@ import '@mantine/carousel/styles.css';
 import './index.css'
 import { MantineProvider } from '@mantine/core';
 import { CounterProvider } from './context/CounterContext.jsx';
+import { AuthProvider } from './context/AuthContext.jsx';
 
 
 
@@ -16,7 +17,9 @@ createRoot(document.getElementById('root')).render(
     <BrowserRouter>
     <MantineProvider>
       <CounterProvider>
+        <AuthProvider>
        <App />
+       </AuthProvider>
        </CounterProvider>
        </MantineProvider>
     </BrowserRouter>
