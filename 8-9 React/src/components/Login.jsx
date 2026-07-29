@@ -3,6 +3,7 @@ import axios from 'axios'
 import React, { useContext, useState } from 'react'
 import CounterContext from '../context/CounterContext'
 import AuthContext from '../context/AuthContext'
+import { useNavigate } from 'react-router'
 
 const Login = () => {
     
@@ -11,7 +12,7 @@ const Login = () => {
     const [password,setPassword] = useState("")
     const {count,setCount} = useContext(CounterContext)
     const [emailInput,setEmailInput] = useState("")
-
+    const navigate = useNavigate()
 
     const handleLogin = async()=> {
 
@@ -29,6 +30,8 @@ const Login = () => {
     
         
         alert("Login successful")
+        navigate("/dashboard")
+
     
         }
         catch (error) {
