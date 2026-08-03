@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import templeimg from "./assets/temple.png"
 import Footer from "./components/common/Footer"
 import Navbar from "./components/common/Navbar"
@@ -38,37 +38,19 @@ const [user,setUser] = useState( {
 
 
     console.log(show)
+
+     const inputRef = useRef(null)
+  
+  const handleFocus = ()=> {
+    console.log("clicked")
+
+    inputRef.current.style.backgroundColor = "red"
+    
+  }
     return (
         <>
         
 
-  <div className="px-10 flex gap-2">
-      <button onClick={()=>setCount(count-1)} className="border border-gray-400 px-4">-</button>
-
-    <h1>{fruit.price}</h1>
-
-    <button onClick={increase} className="border border-gray-400 px-4">+</button>
-  </div>
-
-  <div className="px-10 py-2">
-    <div  className="h-20 w-20  rounded-full" style={{ backgroundColor:color }}></div>
-    <div className="flex gap-2">
-        
-    <button onClick={()=>setColor("red")} className="border border-gray-400 px-4">red</button>
-    <button onClick={()=>setColor("yellow")} className="border border-gray-400 px-4">yellow</button>
-    <button onClick={()=>setColor("green")} className="border border-gray-400 px-4">green</button>
-     
-    
-   <input type= {show ===true ? "text" : "password" } className="border border-gray-400" />
-
-   {/* <input type="text" /> */}
-
-   <button onClick={()=>setShow(!show)} className="border border-gray-400 px-4">
-   {show ? "hide" : "show" }
-   </button>
-
-    </div>
-  </div>
     
     <div class="flex justify-between items-center h-[80vh] py-6 px-20">
 
