@@ -13,7 +13,7 @@ const DashboardLayout = () => {
 
       </div>
            <div className="flex gap-8 w-full">
-             <div className='flex flex-col gap-4 p-4 bg-black text-white w-1/6'>
+             <div className='flex flex-col gap-4 p-4 bg-black h-[90vh] text-white w-1/6'>
                 <Link to={"/dashboard"}>Dashboard</Link>
                 <Link to={"category"}>Category</Link>
                 <Link to={"blogs"}>Blogs</Link>
